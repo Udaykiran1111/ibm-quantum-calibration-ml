@@ -1,0 +1,888 @@
+{
+  "target_date": "2026-11-29",
+  "created_utc": "2026-11-29 16:55:54",
+  "history_dates": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28"
+  ],
+  "shots": 1024,
+  "n_random": 11,
+  "script_sha256": "9362982ddbd6c2d62794d118d22bb1c31a183ece35a995a3d4f594adfc0e8f01",
+  "inputs_sha256": {
+    "calibration_today": "b4c7ff8229105ca6ef40a75dc7dda5ee8dd4a257c07e53d622987138ab1194b6",
+    "couplers_today": "1ffa76026e3515f4a2ae41ea0b7e06df4de95165736bf88add5b3f2c59603b47",
+    "ranking_model_b": "a614f2b9f4f3349a67a5f2a7dfad7b1cd98174b933eaac156c3327653022d4b0",
+    "ranking_model_c": "5904032edbce23976b3e64ff6e2d12ac3ce5514fa2c7f68897be18a5584e5466"
+  },
+  "backends": {
+    "ibm_fez": {
+      "circuits": [
+        {
+          "qubits": [
+            106,
+            105,
+            117
+          ],
+          "roles": [
+            "model_b"
+          ],
+          "scores": {
+            "model_b_mean_viability": 0.9052684892768648,
+            "viab_model_b": 0.9052684892768648,
+            "viab_model_c": 0.8827930918194861
+          },
+          "today_error_score": 0.03468682344659932,
+          "yesterday_error_score": 0.03508454253827309,
+          "circuit_id": "fez_00"
+        },
+        {
+          "qubits": [
+            21,
+            22,
+            23
+          ],
+          "roles": [
+            "model_c",
+            "baseline_history_viable"
+          ],
+          "scores": {
+            "model_c_mean_viability": 0.8895305404751515,
+            "history_viable_share": 1.0,
+            "viab_model_b": 0.8840443219605438,
+            "viab_model_c": 0.8895305404751515
+          },
+          "today_error_score": 0.026187568351387663,
+          "yesterday_error_score": 0.020180843855214042,
+          "circuit_id": "fez_01"
+        },
+        {
+          "qubits": [
+            22,
+            23,
+            24
+          ],
+          "roles": [
+            "baseline_yesterday_errors"
+          ],
+          "scores": {
+            "yesterday_error_score": 0.016296369561925927,
+            "viab_model_b": 0.8890431976487215,
+            "viab_model_c": 0.8740467665035028
+          },
+          "today_error_score": 0.02027855254275132,
+          "yesterday_error_score": 0.016296369561925927,
+          "circuit_id": "fez_02"
+        },
+        {
+          "qubits": [
+            58,
+            71,
+            70
+          ],
+          "roles": [
+            "baseline_today_errors"
+          ],
+          "scores": {
+            "today_error_score": 0.015549129723607391,
+            "viab_model_b": 0.6414900670329254,
+            "viab_model_c": 0.6269575578799006
+          },
+          "today_error_score": 0.015549129723607391,
+          "yesterday_error_score": 0.01665555468040919,
+          "circuit_id": "fez_03"
+        },
+        {
+          "qubits": [
+            1,
+            2,
+            3
+          ],
+          "roles": [
+            "random_01"
+          ],
+          "scores": {
+            "viab_model_b": 0.880933545552129,
+            "viab_model_c": 0.8716300020650389
+          },
+          "today_error_score": 0.06790495903305283,
+          "yesterday_error_score": 0.07616208665011279,
+          "circuit_id": "fez_04"
+        },
+        {
+          "qubits": [
+            8,
+            7,
+            17
+          ],
+          "roles": [
+            "random_02"
+          ],
+          "scores": {
+            "viab_model_b": 0.26114091272617357,
+            "viab_model_c": 0.23136329356147747
+          },
+          "today_error_score": 0.0353673355933426,
+          "yesterday_error_score": 0.037694748592683486,
+          "circuit_id": "fez_05"
+        },
+        {
+          "qubits": [
+            8,
+            9,
+            10
+          ],
+          "roles": [
+            "random_03"
+          ],
+          "scores": {
+            "viab_model_b": 0.25296584925041254,
+            "viab_model_c": 0.29352219161905546
+          },
+          "today_error_score": 0.024583447207199294,
+          "yesterday_error_score": 0.058222555949146076,
+          "circuit_id": "fez_06"
+        },
+        {
+          "qubits": [
+            11,
+            12,
+            13
+          ],
+          "roles": [
+            "random_04"
+          ],
+          "scores": {
+            "viab_model_b": 0.40395767855822357,
+            "viab_model_c": 0.36396329963589386
+          },
+          "today_error_score": 0.32278669143475835,
+          "yesterday_error_score": 0.09005695239098693,
+          "circuit_id": "fez_07"
+        },
+        {
+          "qubits": [
+            36,
+            41,
+            40
+          ],
+          "roles": [
+            "random_05"
+          ],
+          "scores": {
+            "viab_model_b": 0.6072457204989636,
+            "viab_model_c": 0.5818522553901461
+          },
+          "today_error_score": 0.08811698550864247,
+          "yesterday_error_score": 0.10077660851863046,
+          "circuit_id": "fez_08"
+        },
+        {
+          "qubits": [
+            39,
+            53,
+            54
+          ],
+          "roles": [
+            "random_06"
+          ],
+          "scores": {
+            "viab_model_b": 0.5319367657459706,
+            "viab_model_c": 0.42007937184857075
+          },
+          "today_error_score": 0.09058832363596714,
+          "yesterday_error_score": 0.10047804289694928,
+          "circuit_id": "fez_09"
+        },
+        {
+          "qubits": [
+            47,
+            48,
+            49
+          ],
+          "roles": [
+            "random_07"
+          ],
+          "scores": {
+            "viab_model_b": 0.28972750781282575,
+            "viab_model_c": 0.31052296294747633
+          },
+          "today_error_score": 0.042187999125855996,
+          "yesterday_error_score": 0.1338999618081386,
+          "circuit_id": "fez_10"
+        },
+        {
+          "qubits": [
+            64,
+            65,
+            66
+          ],
+          "roles": [
+            "random_08"
+          ],
+          "scores": {
+            "viab_model_b": 0.27723895099196905,
+            "viab_model_c": 0.30488411805229426
+          },
+          "today_error_score": 0.0881098396557882,
+          "yesterday_error_score": 0.08543369557179417,
+          "circuit_id": "fez_11"
+        },
+        {
+          "qubits": [
+            85,
+            86,
+            87
+          ],
+          "roles": [
+            "random_09"
+          ],
+          "scores": {
+            "viab_model_b": 0.4625006569033725,
+            "viab_model_c": 0.417541628116858
+          },
+          "today_error_score": 0.05500716700213257,
+          "yesterday_error_score": 0.05874318912391005,
+          "circuit_id": "fez_12"
+        },
+        {
+          "qubits": [
+            96,
+            103,
+            102
+          ],
+          "roles": [
+            "random_10"
+          ],
+          "scores": {
+            "viab_model_b": 0.44156990523123446,
+            "viab_model_c": 0.4485638190206694
+          },
+          "today_error_score": 0.2607399537857403,
+          "yesterday_error_score": 0.25305338297803837,
+          "circuit_id": "fez_13"
+        },
+        {
+          "qubits": [
+            135,
+            139,
+            155
+          ],
+          "roles": [
+            "random_11"
+          ],
+          "scores": {
+            "viab_model_b": 0.15119979818751708,
+            "viab_model_c": 0.11521446813587626
+          },
+          "today_error_score": 0.06194612040592107,
+          "yesterday_error_score": 0.09393481015049582,
+          "circuit_id": "fez_14"
+        },
+        {
+          "qubits": [
+            106,
+            105,
+            117
+          ],
+          "roles": [
+            "model_b_repeat"
+          ],
+          "scores": {
+            "viab_model_b": 0.9052684892768648,
+            "viab_model_c": 0.8827930918194861
+          },
+          "today_error_score": 0.03468682344659932,
+          "yesterday_error_score": 0.03508454253827309,
+          "circuit_id": "fez_15"
+        }
+      ],
+      "n_eligible_chains": 239,
+      "random_seed": 624615593,
+      "models_missing": [
+        "model_a"
+      ],
+      "yesterday_date": "2026-11-28",
+      "shots": 1024
+    },
+    "ibm_kingston": {
+      "circuits": [
+        {
+          "qubits": [
+            47,
+            57,
+            67
+          ],
+          "roles": [
+            "model_b",
+            "model_c"
+          ],
+          "scores": {
+            "model_b_mean_viability": 0.9809094493269944,
+            "model_c_mean_viability": 0.9611572904325542,
+            "viab_model_b": 0.9809094493269944,
+            "viab_model_c": 0.9611572904325542
+          },
+          "today_error_score": 0.029648171773262927,
+          "yesterday_error_score": 0.03285749176506675,
+          "circuit_id": "kin_00"
+        },
+        {
+          "qubits": [
+            38,
+            49,
+            48
+          ],
+          "roles": [
+            "baseline_yesterday_errors"
+          ],
+          "scores": {
+            "yesterday_error_score": 0.016207038138346508,
+            "viab_model_b": 0.6436697076516749,
+            "viab_model_c": 0.6462300496652028
+          },
+          "today_error_score": 0.023737795118807054,
+          "yesterday_error_score": 0.016207038138346508,
+          "circuit_id": "kin_01"
+        },
+        {
+          "qubits": [
+            118,
+            129,
+            128
+          ],
+          "roles": [
+            "baseline_today_errors"
+          ],
+          "scores": {
+            "today_error_score": 0.016017132121036004,
+            "viab_model_b": 0.9000640071331677,
+            "viab_model_c": 0.8815325518093745
+          },
+          "today_error_score": 0.016017132121036004,
+          "yesterday_error_score": 0.020391828665994205,
+          "circuit_id": "kin_02"
+        },
+        {
+          "qubits": [
+            106,
+            105,
+            117
+          ],
+          "roles": [
+            "baseline_history_viable"
+          ],
+          "scores": {
+            "history_viable_share": 1.0,
+            "viab_model_b": 0.9638857190516443,
+            "viab_model_c": 0.9303005863085533
+          },
+          "today_error_score": 0.025757379451156942,
+          "yesterday_error_score": 0.019579699908896825,
+          "circuit_id": "kin_03"
+        },
+        {
+          "qubits": [
+            3,
+            16,
+            23
+          ],
+          "roles": [
+            "random_01"
+          ],
+          "scores": {
+            "viab_model_b": 0.9513458992139169,
+            "viab_model_c": 0.9246105432005468
+          },
+          "today_error_score": 0.02816439659930578,
+          "yesterday_error_score": 0.030080615843888686,
+          "circuit_id": "kin_04"
+        },
+        {
+          "qubits": [
+            17,
+            27,
+            26
+          ],
+          "roles": [
+            "random_02"
+          ],
+          "scores": {
+            "viab_model_b": 0.9303080179169072,
+            "viab_model_c": 0.939012542054899
+          },
+          "today_error_score": 0.03463576192274617,
+          "yesterday_error_score": 0.0269735519335966,
+          "circuit_id": "kin_05"
+        },
+        {
+          "qubits": [
+            27,
+            28,
+            29
+          ],
+          "roles": [
+            "random_03"
+          ],
+          "scores": {
+            "viab_model_b": 0.8610260701474705,
+            "viab_model_c": 0.8885523410355588
+          },
+          "today_error_score": 0.03575890952646693,
+          "yesterday_error_score": 0.031518071642181233,
+          "circuit_id": "kin_06"
+        },
+        {
+          "qubits": [
+            37,
+            45,
+            44
+          ],
+          "roles": [
+            "random_04"
+          ],
+          "scores": {
+            "viab_model_b": 0.653192305798336,
+            "viab_model_c": 0.6421100049010592
+          },
+          "today_error_score": 0.022864380438611054,
+          "yesterday_error_score": 0.02293636148439998,
+          "circuit_id": "kin_07"
+        },
+        {
+          "qubits": [
+            59,
+            75,
+            74
+          ],
+          "roles": [
+            "random_05"
+          ],
+          "scores": {
+            "viab_model_b": 0.9467411222666685,
+            "viab_model_c": 0.9532235671336698
+          },
+          "today_error_score": 0.03015949071348789,
+          "yesterday_error_score": 0.02684519498312163,
+          "circuit_id": "kin_08"
+        },
+        {
+          "qubits": [
+            74,
+            73,
+            79
+          ],
+          "roles": [
+            "random_06"
+          ],
+          "scores": {
+            "viab_model_b": 0.9577661387299377,
+            "viab_model_c": 0.948001260043266
+          },
+          "today_error_score": 0.034732483964910466,
+          "yesterday_error_score": 0.02994804530826861,
+          "circuit_id": "kin_09"
+        },
+        {
+          "qubits": [
+            89,
+            90,
+            91
+          ],
+          "roles": [
+            "random_07"
+          ],
+          "scores": {
+            "viab_model_b": 0.9633783851665175,
+            "viab_model_c": 0.9487775451313066
+          },
+          "today_error_score": 0.03767383552338832,
+          "yesterday_error_score": 0.03415224446540427,
+          "circuit_id": "kin_10"
+        },
+        {
+          "qubits": [
+            103,
+            104,
+            105
+          ],
+          "roles": [
+            "random_08"
+          ],
+          "scores": {
+            "viab_model_b": 0.9331584271454606,
+            "viab_model_c": 0.9320178761095518
+          },
+          "today_error_score": 0.04811505172688654,
+          "yesterday_error_score": 0.04158475588111582,
+          "circuit_id": "kin_11"
+        },
+        {
+          "qubits": [
+            104,
+            105,
+            117
+          ],
+          "roles": [
+            "random_09"
+          ],
+          "scores": {
+            "viab_model_b": 0.9703070358479753,
+            "viab_model_c": 0.9557172860175926
+          },
+          "today_error_score": 0.035270896617259156,
+          "yesterday_error_score": 0.027254264046484233,
+          "circuit_id": "kin_12"
+        },
+        {
+          "qubits": [
+            123,
+            136,
+            143
+          ],
+          "roles": [
+            "random_10"
+          ],
+          "scores": {
+            "viab_model_b": 0.3616516968125752,
+            "viab_model_c": 0.34616176131008464
+          },
+          "today_error_score": 0.027703833789805815,
+          "yesterday_error_score": 0.02714849440091613,
+          "circuit_id": "kin_13"
+        },
+        {
+          "qubits": [
+            131,
+            138,
+            151
+          ],
+          "roles": [
+            "random_11"
+          ],
+          "scores": {
+            "viab_model_b": 0.6022974429492557,
+            "viab_model_c": 0.5611771742845417
+          },
+          "today_error_score": 0.11678129002731066,
+          "yesterday_error_score": 0.12849559372777872,
+          "circuit_id": "kin_14"
+        },
+        {
+          "qubits": [
+            47,
+            57,
+            67
+          ],
+          "roles": [
+            "model_b_repeat"
+          ],
+          "scores": {
+            "viab_model_b": 0.9809094493269944,
+            "viab_model_c": 0.9611572904325542
+          },
+          "today_error_score": 0.029648171773262927,
+          "yesterday_error_score": 0.03285749176506675,
+          "circuit_id": "kin_15"
+        }
+      ],
+      "n_eligible_chains": 240,
+      "random_seed": 3474600436,
+      "models_missing": [
+        "model_a"
+      ],
+      "yesterday_date": "2026-11-28",
+      "shots": 1024
+    },
+    "ibm_marrakesh": {
+      "circuits": [
+        {
+          "qubits": [
+            5,
+            6,
+            7
+          ],
+          "roles": [
+            "model_b"
+          ],
+          "scores": {
+            "model_b_mean_viability": 0.9510235001910924,
+            "viab_model_b": 0.9510235001910924,
+            "viab_model_c": 0.9130900461179013
+          },
+          "today_error_score": 0.03731304184633771,
+          "yesterday_error_score": 0.05364748328514113,
+          "circuit_id": "mar_00"
+        },
+        {
+          "qubits": [
+            10,
+            11,
+            12
+          ],
+          "roles": [
+            "model_c",
+            "baseline_history_viable"
+          ],
+          "scores": {
+            "model_c_mean_viability": 0.9394097015670612,
+            "history_viable_share": 1.0,
+            "viab_model_b": 0.935660294092556,
+            "viab_model_c": 0.9394097015670612
+          },
+          "today_error_score": 0.04567293179259507,
+          "yesterday_error_score": 0.037225181319320344,
+          "circuit_id": "mar_01"
+        },
+        {
+          "qubits": [
+            97,
+            107,
+            108
+          ],
+          "roles": [
+            "baseline_yesterday_errors"
+          ],
+          "scores": {
+            "yesterday_error_score": 0.020195498115857885,
+            "viab_model_b": 0.6335581799766593,
+            "viab_model_c": 0.6184276618134371
+          },
+          "today_error_score": 0.0253020134597276,
+          "yesterday_error_score": 0.020195498115857885,
+          "circuit_id": "mar_02"
+        },
+        {
+          "qubits": [
+            87,
+            97,
+            107
+          ],
+          "roles": [
+            "baseline_today_errors"
+          ],
+          "scores": {
+            "today_error_score": 0.024522332671195496,
+            "viab_model_b": 0.8843036361146362,
+            "viab_model_c": 0.8582311921118752
+          },
+          "today_error_score": 0.024522332671195496,
+          "yesterday_error_score": 0.02451269461347394,
+          "circuit_id": "mar_03"
+        },
+        {
+          "qubits": [
+            22,
+            21,
+            36
+          ],
+          "roles": [
+            "random_01"
+          ],
+          "scores": {
+            "viab_model_b": 0.5811297923806448,
+            "viab_model_c": 0.5598170167034456
+          },
+          "today_error_score": 0.07548725572834086,
+          "yesterday_error_score": 0.10240618057914247,
+          "circuit_id": "mar_04"
+        },
+        {
+          "qubits": [
+            28,
+            29,
+            30
+          ],
+          "roles": [
+            "random_02"
+          ],
+          "scores": {
+            "viab_model_b": 0.40953830598302376,
+            "viab_model_c": 0.3698743200618238
+          },
+          "today_error_score": 0.13834294413481196,
+          "yesterday_error_score": 0.06955083096133785,
+          "circuit_id": "mar_05"
+        },
+        {
+          "qubits": [
+            30,
+            29,
+            38
+          ],
+          "roles": [
+            "random_03"
+          ],
+          "scores": {
+            "viab_model_b": 0.2861293378190611,
+            "viab_model_c": 0.2736735202034977
+          },
+          "today_error_score": 0.13361165417992446,
+          "yesterday_error_score": 0.2413730256287312,
+          "circuit_id": "mar_06"
+        },
+        {
+          "qubits": [
+            36,
+            41,
+            42
+          ],
+          "roles": [
+            "random_04"
+          ],
+          "scores": {
+            "viab_model_b": 0.6211455952829109,
+            "viab_model_c": 0.631510816891162
+          },
+          "today_error_score": 0.10866100068405904,
+          "yesterday_error_score": 0.05959602181195342,
+          "circuit_id": "mar_07"
+        },
+        {
+          "qubits": [
+            86,
+            87,
+            97
+          ],
+          "roles": [
+            "random_05"
+          ],
+          "scores": {
+            "viab_model_b": 0.5972000984508229,
+            "viab_model_c": 0.5875514432397994
+          },
+          "today_error_score": 0.032271791321536125,
+          "yesterday_error_score": 0.031387223295184286,
+          "circuit_id": "mar_08"
+        },
+        {
+          "qubits": [
+            88,
+            89,
+            90
+          ],
+          "roles": [
+            "random_06"
+          ],
+          "scores": {
+            "viab_model_b": 0.5577184018564917,
+            "viab_model_c": 0.5037441777042624
+          },
+          "today_error_score": 0.12427294812348622,
+          "yesterday_error_score": 0.1763021041800493,
+          "circuit_id": "mar_09"
+        },
+        {
+          "qubits": [
+            96,
+            103,
+            104
+          ],
+          "roles": [
+            "random_07"
+          ],
+          "scores": {
+            "viab_model_b": 0.4122788569140125,
+            "viab_model_c": 0.4430580768672568
+          },
+          "today_error_score": 0.04861920026158706,
+          "yesterday_error_score": 0.060630076659407034,
+          "circuit_id": "mar_10"
+        },
+        {
+          "qubits": [
+            104,
+            105,
+            106
+          ],
+          "roles": [
+            "random_08"
+          ],
+          "scores": {
+            "viab_model_b": 0.7483953479662716,
+            "viab_model_c": 0.7621695434522341
+          },
+          "today_error_score": 0.060520543806486554,
+          "yesterday_error_score": 0.15372776420467893,
+          "circuit_id": "mar_11"
+        },
+        {
+          "qubits": [
+            136,
+            143,
+            142
+          ],
+          "roles": [
+            "random_09"
+          ],
+          "scores": {
+            "viab_model_b": 0.48441795469090665,
+            "viab_model_c": 0.46925427988156465
+          },
+          "today_error_score": 0.03724354834013632,
+          "yesterday_error_score": 0.05816861522763464,
+          "circuit_id": "mar_12"
+        },
+        {
+          "qubits": [
+            141,
+            142,
+            143
+          ],
+          "roles": [
+            "random_10"
+          ],
+          "scores": {
+            "viab_model_b": 0.5532908887286122,
+            "viab_model_c": 0.5092078027621757
+          },
+          "today_error_score": 0.03699142391366397,
+          "yesterday_error_score": 0.059921680746125916,
+          "circuit_id": "mar_13"
+        },
+        {
+          "qubits": [
+            148,
+            149,
+            150
+          ],
+          "roles": [
+            "random_11"
+          ],
+          "scores": {
+            "viab_model_b": 0.7345382364150623,
+            "viab_model_c": 0.7342131916422199
+          },
+          "today_error_score": 0.04555473417259806,
+          "yesterday_error_score": 0.043722469406177134,
+          "circuit_id": "mar_14"
+        },
+        {
+          "qubits": [
+            5,
+            6,
+            7
+          ],
+          "roles": [
+            "model_b_repeat"
+          ],
+          "scores": {
+            "viab_model_b": 0.9510235001910924,
+            "viab_model_c": 0.9130900461179013
+          },
+          "today_error_score": 0.03731304184633771,
+          "yesterday_error_score": 0.05364748328514113,
+          "circuit_id": "mar_15"
+        }
+      ],
+      "n_eligible_chains": 230,
+      "random_seed": 223826975,
+      "models_missing": [
+        "model_a"
+      ],
+      "yesterday_date": "2026-11-28",
+      "shots": 1024
+    }
+  }
+}
