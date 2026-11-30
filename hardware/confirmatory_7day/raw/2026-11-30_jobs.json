@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "backends": {
+    "ibm_fez": {
+      "job_id": "dc6rlrds2omc738ig7tg",
+      "submitted_utc": "2026-11-30 18:05:33",
+      "n_circuits": 16,
+      "shots": 1024,
+      "status_at_submit": "SUBMITTED"
+    },
+    "ibm_kingston": {
+      "job_id": "dc6rls5s2omc738ig7ug",
+      "submitted_utc": "2026-11-30 18:05:36",
+      "n_circuits": 16,
+      "shots": 1024,
+      "status_at_submit": "SUBMITTED"
+    },
+    "ibm_marrakesh": {
+      "job_id": "dc6rlsinj2vs73dn9oi0",
+      "submitted_utc": "2026-11-30 18:05:39",
+      "n_circuits": 16,
+      "shots": 1024,
+      "status_at_submit": "SUBMITTED"
+    }
+  }
+}
