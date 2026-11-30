@@ -103,4 +103,16 @@ points, about three shot-noise standard errors, chosen before seeing data).
 
 ## 9. Deviations (append only; date and reason for every change)
 
-_None yet._
+- **2026-11-29 (author): snapshot date 2026-11-28 not run.** The hardware round for 28 Nov was not submitted
+  (operator omission; the 28 Nov snapshot and rankings exist). It was deliberately NOT run late, because IBM had
+  recalibrated in between and the ranking no longer described the chip. The analysis uses the dates actually
+  run, so the pre-registered dates give at most 6 units (27 and 29 Nov) instead of 9. Analysis method unchanged.
+- **2026-11-30 (author): extra hardware round for snapshot date 2026-11-30.** A round for 30 Nov was submitted
+  (jobs at about 18:05 UTC) although section 4 says there are no jobs after 29 Nov (30 Nov was meant as a
+  buffer). The selection file was committed before submission, as for the other days. These units are **not part
+  of the pre-registered analysis**: H1, H2 and all secondary analyses use only the pre-registered dates 27 and
+  29 Nov. The 30 Nov units appear only in a separate section of the report labelled "SENSITIVITY, NOT
+  PRE-REGISTERED". This holds whether or not any result had been seen when the round was submitted.
+- **2026-11-30 (author): analysis script updated before any analysis was run.** `20_hardware_analysis.py` was
+  changed so that it restricts the primary and secondary analyses to the pre-registered dates and puts any other
+  date into the sensitivity section. This enforces the rule above and does not change any statistic.

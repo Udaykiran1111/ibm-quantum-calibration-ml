@@ -76,7 +76,8 @@ def test_detects_a_real_effect():
         assert len(U) == 6 and U["D_B"].mean() > 0.03
         assert (U["rank_model_b"] <= 3).all()
         txt = (t / "out/summary.txt").read_text()
-        assert "H1 SUPPORTED" in txt and "Units run: 6" in txt
+        assert "H1 SUPPORTED" in txt and "Pre-registered units analysed: 6" in txt
+        assert "SENSITIVITY" not in txt               # no extra dates -> no sensitivity section
         assert U["spearman_viab_b"].mean() > 0.3        # viability tracks fidelity by construction
         assert U["spearman_today_err"].mean() < -0.3    # and error score is negatively related
 
@@ -105,8 +106,31 @@ def test_repeat_noise_and_median_vs_mean():
         assert U["repeat_diff"].abs().max() < 0.05
 
 
+def test_extra_date_never_enters_the_primary_test():
+    """A non-pre-registered date with a huge effect must not change H1; it appears only as sensitivity."""
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        # pre-registered dates: no effect. Extra date 2026-11-30: very large effect.
+        raw, sel = simulate(t, ["2026-11-27", "2026-11-29"], effect_b=-0.05, seed=3)
+        raw2, sel2 = simulate(t / "x", ["2026-11-30"], effect_b=0.15, seed=4) if (t / "x").mkdir() is None else (None, None)
+        for f in raw2.glob("*.csv"):
+            (raw / f.name).write_bytes(f.read_bytes())
+        for f in sel2.glob("*.csv"):
+            (sel / f.name).write_bytes(f.read_bytes())
+        r = run(raw, sel, t / "out")
+        assert r.returncode == 0, r.stderr
+        txt = (t / "out/summary.txt").read_text()
+        U = pd.read_csv(t / "out/unit_table.csv")
+        assert len(U) == 9 and int(U["preregistered"].sum()) == 6
+        assert "Pre-registered units analysed: 6" in txt and "H1 NOT SUPPORTED" in txt
+        assert "SENSITIVITY, NOT PRE-REGISTERED" in txt and "2026-11-30" in txt
+        # the all-units mean is pulled up by the extra date, the primary mean is not
+        primary_mean = U[U.preregistered]["D_B"].mean()
+        assert primary_mean < 0 < U["D_B"].mean() + 0.2 and U[~U.preregistered]["D_B"].mean() > 0.1
+
+
 if __name__ == "__main__":
     for fn in (test_signflip_exact, test_detects_a_real_effect, test_reports_no_effect_honestly,
-               test_repeat_noise_and_median_vs_mean):
+               test_repeat_noise_and_median_vs_mean, test_extra_date_never_enters_the_primary_test):
         fn()
         print("OK ", fn.__name__)

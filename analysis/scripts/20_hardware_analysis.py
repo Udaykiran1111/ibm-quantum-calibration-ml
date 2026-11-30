@@ -137,10 +137,17 @@ def block(title, x, lines, one_sided=False):
 
 
 def write_report(U: pd.DataFrame, out_dir: Path, planned_dates):
+    ALL = U.copy()
+    U = U[U["date"].isin(planned_dates)].copy()      # the primary and secondary analyses use ONLY pre-registered dates
+    if U.empty:
+        raise SystemExit("No units on the pre-registered dates were found.")
+    extra_dates = sorted(set(ALL["date"]) - set(planned_dates))
     L = []
     L.append("HARDWARE ROUND - analysis fixed in docs/PREREGISTRATION.md")
-    L.append(f"Units run: {len(U)}  (dates {sorted(U['date'].unique())}, backends {sorted(U['backend'].unique())})")
+    L.append(f"Pre-registered units analysed: {len(U)}  (dates {sorted(U['date'].unique())}, backends {sorted(U['backend'].unique())})")
     L.append(f"Planned dates: {planned_dates}. Missing units are reported as missing, never replaced.")
+    if extra_dates:
+        L.append(f"NOT pre-registered (see the sensitivity section at the end only): dates {extra_dates}")
     L.append("Units on the same date share one day of drift: p-values are NOT from independent samples.\n")
 
     L.append("== H1 (primary): Model B chain minus median random chain")
@@ -186,6 +193,17 @@ def write_report(U: pd.DataFrame, out_dir: Path, planned_dates):
                  f"mean |diff| = {rd.abs().mean():.4f}  "
                  f"binomial SE of one circuit = {U['binomial_se'].mean():.4f}  (difference of two has SE x sqrt(2))")
 
+    if extra_dates:
+        L.append("\n== SENSITIVITY, NOT PRE-REGISTERED: all collected units including the extra date(s) " + ", ".join(extra_dates))
+        L.append("  Reported only to show whether the conclusion depends on the extra day. It does not replace H1 above.")
+        block("units    D_B (all)", ALL["D_B"], L, one_sided=True)
+        block("F_B - F_today_errors (all)", ALL["B_minus_baseline_today_errors"], L)
+        ex = ALL[ALL["date"].isin(extra_dates)]
+        block("extra date(s) only: D_B", ex["D_B"], L)
+        for _, r in ex.iterrows():
+            L.append(f"    {r['date']} {r['backend']:<14} F_B {r['F_model_b']:.4f}  random median {r['random_median']:.4f}  "
+                     f"D_B {fmt(r['D_B'])}  rank {r['rank_model_b']}/{r['n_distinct_circuits']}")
+
     L.append("\n== Reading guide")
     L.append("  * With few units the interval is wide; effect sizes matter more than p.")
     L.append("  * Median and mean of the random chains are both reported: one broken random chain moves the mean.")
@@ -206,6 +224,7 @@ def main():
     df = load(Path(a.raw_dir), Path(a.sel_dir))
     df.drop(columns=["rl"]).to_csv(out / "circuits_joined.csv", index=False)
     U = summarise(df)
+    U["preregistered"] = U["date"].isin(a.planned.split(","))
     U.to_csv(out / "unit_table.csv", index=False)
     print(write_report(U, out, a.planned.split(",")))
 
