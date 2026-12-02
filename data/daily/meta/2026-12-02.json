@@ -1,0 +1,30 @@
+{
+  "snapshot_date": "2026-12-02",
+  "collected_at_utc": "2026-12-02 00:46:11",
+  "fake": false,
+  "qiskit_ibm_runtime": "0.52.1",
+  "backends": {
+    "ibm_fez": {
+      "ok": true,
+      "qubit_rows": 155,
+      "coupler_rows": 704,
+      "backend_ts": "2026-12-01 23:50:02+00:00"
+    },
+    "ibm_kingston": {
+      "ok": true,
+      "qubit_rows": 155,
+      "coupler_rows": 704,
+      "backend_ts": "2026-12-02 00:25:07+00:00"
+    },
+    "ibm_marrakesh": {
+      "ok": true,
+      "qubit_rows": 153,
+      "coupler_rows": 704,
+      "backend_ts": "2026-12-02 00:36:40+00:00"
+    }
+  },
+  "files": {
+    "calibration": "06751e16873e3744578a36fc7dbaf0be966e29fbc34089aa12ee4a0a33a3b47c",
+    "couplers": "b64adb04519e965569f23a6084ebd3430affd85bc51aa55bbfcd226cc0d670d7"
+  }
+}
